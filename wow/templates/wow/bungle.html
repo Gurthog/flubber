@@ -1,9 +1,11 @@
 {% extends "home/base.html" %}
 {% load static %}
 
+
 {% block head %}
 <title>Bungle</title>
 {% endblock head %}
+
 
 {% block body %}
 <div id="content">
@@ -18,7 +20,7 @@
                 <b>{{ c.name }}</b> {{ c.realm }}<br>
                 {{ c.race }} {{ c.active_spec_name }} {{ c.class }}
             </p>
-            <a href="{{ c.profile_url }}" target="_blank" class="leaving">View on raider.io</a>
+            <a href="{{ c.profile_url }}" target="_blank">View on raider.io</a>
         </div>
 
         <div id="mythic-stats">
@@ -54,102 +56,99 @@
                 {{ d.role }}<br>
                 {{ d.completed_at }}
             </p>
-            <a href="{{ d.url }}" target="_blank" class="leaving">raider.io</a>
+            <a href="{{ d.url }}" target="_blank">raider.io</a>
         </div>
         {% endfor %}
     </div>
 </div>
-
-
-<style>
-:root {
-    --druid-orange: #FF7D0A
-}
-
-body {
-    background-color: #210d44;
-    display: flex;
-    justify-content: center;
-}
-
-div {
-    color: white;
-}
-
-a {
-    color: white;
-}
-
-a.leaving:hover {
-    cursor: url("{% static 'cursor/flightpath.png' %}"), pointer;
-}
-
-table {
-    border: 2px solid grey;
-    border-collapse: collapse;
-    border-radius: 8px;
-}
-
-th, td {
-    border: 1px solid grey;
-    padding: 6px;
-}
-
-
-#avatar-container {
-    display: flex;
-    gap: 24px;
-    justify-content: center;
-    width: 100%;
-}
-
-#content {
-    display: flex;
-    gap: 32px;
-    padding-top: 40px;
-    width: fit-content;
-}
-
-#profile {
-    background-color: green;
-    border: 2px solid grey;
-    border-radius: 8px;
-    padding: 16px 16px;
-    height: fit-content;
-    width: fit-content;
-}
-
-.avatar {
-    border: 2px solid var(--druid-orange);
-}
-
-.center {
-    text-align: center;
-}
-
-.dungeon-run {
-    background-image: var(--bg-url);
-    background-size: cover;
-    background-position: center left;
-    background-repeat: no-repeat;
-    border: 2px solid grey;
-    border-radius: 8px;
-    margin-bottom: 8px;
-    padding: 12px 12px;
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
-    width: 300px;
-}
-
-.dungeon-run__header {
-    align-items: center;
-    display: flex;
-    gap: 12px;
-}
-
-.dungeon-run__icon {
-    border: 1px solid grey;
-    display: inline;
-}
-</style>
 {% endblock body %}
+
+
+{% block style %}
+<style>
+    :root {
+        --druid-orange: #FF7D0A
+    }
+
+    body {
+        background-color: #210d44;
+        display: flex;
+        justify-content: center;
+    }
+
+    div {
+        color: white;
+    }
+
+    a {
+        color: white;
+    }
+
+    table {
+        border: 2px solid grey;
+        border-collapse: collapse;
+        border-radius: 8px;
+    }
+
+    th, td {
+        border: 1px solid grey;
+        padding: 6px;
+    }
+
+    #avatar-container {
+        display: flex;
+        gap: 24px;
+        justify-content: center;
+        width: 100%;
+    }
+
+    #content {
+        display: flex;
+        gap: 32px;
+        padding-top: 40px;
+        width: fit-content;
+    }
+
+    #profile {
+        background-color: green;
+        border: 2px solid grey;
+        border-radius: 8px;
+        padding: 16px 16px;
+        height: fit-content;
+        width: fit-content;
+    }
+
+    .avatar {
+        border: 2px solid var(--druid-orange);
+    }
+
+    .center {
+        text-align: center;
+    }
+
+    .dungeon-run {
+        background-image: var(--bg-url);
+        background-size: cover;
+        background-position: center left;
+        background-repeat: no-repeat;
+        border: 2px solid grey;
+        border-radius: 8px;
+        margin-bottom: 8px;
+        padding: 12px 12px;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        width: 300px;
+    }
+
+    .dungeon-run__header {
+        align-items: center;
+        display: flex;
+        gap: 12px;
+    }
+
+    .dungeon-run__icon {
+        border: 1px solid grey;
+        display: inline;
+    }
+</style>
+{% endblock style %}
 

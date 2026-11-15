@@ -6,25 +6,28 @@
 <head>
     <meta charset="UTF-8">
     <link rel="icon" href="{% static 'favicon.png' %}" type="image/png">
+    <style>
+        html, body {
+            cursor: url("{% static 'cursor/normal.png' %}"), auto;
+            height: 100%;
+            width: 100%;
+        }
 
+        a:hover {
+            cursor: url("{% static 'cursor/normal-select.png' %}"), pointer;
+        }
+
+        a[target="_blank"]:hover {
+            cursor: url("{% static 'cursor/flightpath.png' %}"), pointer;
+        }
+    </style>
+    {% block style %}{% endblock %}
     {% block head %}{% endblock %}
 </head>
 
 <body>
     {% block body %}{% endblock %}
 </body>
-
-<style>
-    html, body {
-        cursor: url("{% static 'cursor/normal.png' %}"), auto;
-        height: 100%;
-        width: 100%;
-    }
-
-    a:hover {
-        cursor: url("{% static 'cursor/normal-select.png' %}"), pointer;
-    }
-</style>
 
 </html>
 

@@ -1,9 +1,11 @@
 {% extends 'home/base.html' %}
 {% load static %}
 
+
 {% block head %}
 <title>Flubber</title>
 {% endblock head %}
+
 
 {% block body %}
 <div id="nav__container">
@@ -12,7 +14,10 @@
         <a href="{% url 'sandbox:home' %}">Sandbox</a>
     </div>
 </div>
+{% endblock body %}
 
+
+{% block style %}
 <style>
     body {
         background-color: blue;
@@ -43,5 +48,5 @@
         width: fit-content;
     }
 </style>
-{% endblock body %}
+{% endblock style %}
 
