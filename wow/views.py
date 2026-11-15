@@ -26,7 +26,18 @@ def bungle(request):
         data['mythic_plus_best_runs'],
         data['mythic_plus_dungeon_run_counts']
     )
+    sorted_stats = sorted(
+        stats,
+        key=lambda x: (x['mythic_level'], x['season_runs_total']),
+        reverse=True,
+    )
     mythic_rating = sum(record['score'] for record in stats)
-    context = { 'c': data, 'stats': stats, 'mythic_rating': mythic_rating }
+    total_runs = sum(record['season_runs_total'] for record in stats)
+    context = {
+        'c': data,
+        'stats': sorted_stats,
+        'mythic_rating': mythic_rating,
+        'total_runs': total_runs,
+    }
     return render(request, "wow/bungle.html", context)
 
