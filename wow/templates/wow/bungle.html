@@ -26,22 +26,29 @@
         <div id="mythic-stats">
             <p>Mythic+ Rating: {{ mythic_rating }}</p>
             <table>
-                <tr>
-                    <th>Dungeon</th>
-                    <th>Highest</th>
-                    <th>Total Runs</th>
-                {% for row in stats %}
-                <tr>
-                    <td>{{ row.dungeon }}</td>
-                    <td class="center">+{{ row.mythic_level }}</td>
-                    <td class="center">{{ row.season_runs_total }}</td>
-                </tr>
-                {% endfor %}
-                <tr>
-                    <td></td>
-                    <td></td>
-                    <td class="center">{{ total_runs }}</td>
-                </tr>
+                <thead>
+                    <tr>
+                        <th>Dungeon</th>
+                        <th>Highest</th>
+                        <th>Total Runs</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in stats %}
+                    <tr>
+                        <td>{{ row.dungeon }}</td>
+                        <td class="center">+{{ row.mythic_level }}</td>
+                        <td class="center">{{ row.season_runs_total }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td class="center">{{ total_runs }}</td>
+                    </tr>
+                </tfoot>
             </table>
         </div>
     </div>
@@ -59,7 +66,7 @@
             </div>
             <p>
                 {{ d.role }}<br>
-                {{ d.completed_at }}
+                {{ d.completed_at|date:"Y-m-d" }}
             </p>
             <a href="{{ d.url }}" target="_blank">raider.io</a>
         </div>
