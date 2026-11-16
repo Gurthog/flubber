@@ -53,20 +53,20 @@
         </div>
     </div>
 
-    <div id="past-runs">
+    <div id="recent-runs">
         <h2>Recent Mythic+ Runs</h2>
-        {% for d in c.mythic_plus_recent_runs %}
+        {% for d in recent_dungeons %}
         <div class="dungeon-run" style="--bg-url: url('{{ d.background_image_url }}')">
             <div class="dungeon-run__header">
                 <img src="{{ d.icon_url }}" alt={{ d.dungeon }} class="dungeon-run__icon">
                 <span>
                     <b>+{{ d.mythic_level }} {{ d.dungeon }}</b><br>
-                    Score: {{ d.score }}
+                    {{ d.role|capfirst }}
                 </span>
             </div>
             <p>
-                {{ d.role }}<br>
-                {{ d.completed_at|date:"Y-m-d" }}
+                Score: {{ d.score }}<br>
+                {{ d.completed_at|date:"M d" }}
             </p>
             <a href="{{ d.url }}" target="_blank">raider.io</a>
         </div>
@@ -77,7 +77,7 @@
 
 
 {% block style %}
-<style>
+<style type="text/css">
     :root {
         --druid-orange: #FF7D0A
     }

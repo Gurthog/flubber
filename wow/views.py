@@ -1,6 +1,7 @@
+from django.utils.dateparse import parse_datetime
 from django.shortcuts import (
-    redirect,
     render,
+    redirect,
     reverse,
 )
 
@@ -12,7 +13,7 @@ def home(request):
 
 
 def bungle(request):
-    data = raiderio.get_character(
+    info = raiderio.get_character(
         'bungle',
         'khaz-modan',
         fields = [
@@ -22,20 +23,25 @@ def bungle(request):
             'mythic_plus_recent_runs',
         ]
     )
-    stats = raiderio.join_character_mythic_stats(
-        data['mythic_plus_best_runs'],
-        data['mythic_plus_dungeon_run_counts']
+    recent_dungeons = [
+        {**run, "completed_at": parse_datetime(run['completed_at'])}
+        for run in info['mythic_plus_recent_runs']
+    ]
+    mythic_stats = raiderio.join_character_mythic_stats(
+        info['mythic_plus_best_runs'],
+        info['mythic_plus_dungeon_run_counts']
     )
-    sorted_stats = sorted(
-        stats,
+    sorted_mythic_stats = sorted(
+        mythic_stats,
         key=lambda x: (x['mythic_level'], x['season_runs_total']),
         reverse=True,
     )
-    mythic_rating = sum(record['score'] for record in stats)
-    total_runs = sum(record['season_runs_total'] for record in stats)
+    mythic_rating = sum(dungeon['score'] for dungeon in mythic_stats)
+    total_runs = sum(dungeon['season_runs_total'] for dungeon in mythic_stats)
     context = {
-        'c': data,
-        'stats': sorted_stats,
+        'c': info,
+        'recent_dungeons': recent_dungeons,
+        'stats': sorted_mythic_stats,
         'mythic_rating': mythic_rating,
         'total_runs': total_runs,
     }
