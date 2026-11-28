@@ -104,16 +104,11 @@ WSGI_APPLICATION = 'project.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-        'OPTIONS': {
-            'timeout': 20,
-            'init_command': (
-                'PRAGMA journal_mode=WAL;'
-                'PRAGMA cache_size=-64000;'
-                'PRAGMA synchronous=NORMAL;'
-            )
-        }
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'flubber',
+        'USER': os.getenv('DB_USER'),
+        'PASSWORD': os.getenv('DB_PASS'),
+        'HOST': os.getenv('DB_HOST'),
     }
 }
 
