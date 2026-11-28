@@ -6,7 +6,7 @@ max_requests = 500
 
 timeout = 30
 
-workers = 5
+workers = 2
 
 worker_class = 'sync'
 
